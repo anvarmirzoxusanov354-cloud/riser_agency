@@ -698,11 +698,11 @@
             <div id="form-feedback" class="hidden text-[13.5px] rounded-xl px-4 py-3 border"></div>
 
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#e84a1a] hover:bg-[#ff5c28] text-white font-medium text-[14px] px-7 py-3.5 transition-all duration-300 shadow-[0_0_24px_rgba(232,74,26,0.3)] hover:shadow-[0_0_32px_rgba(255,92,40,0.5)]">
+              <button id="submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#e84a1a] hover:bg-[#ff5c28] disabled:opacity-60 disabled:pointer-events-none text-white font-medium text-[14px] px-7 py-3.5 transition-all duration-300 shadow-[0_0_24px_rgba(232,74,26,0.3)] hover:shadow-[0_0_32px_rgba(255,92,40,0.5)]">
                 <span>Ariza yuborish</span>
                 <span aria-hidden="true">↗</span>
               </button>
-              <span class="text-[12px] text-white/62">Demo forma — serverga ulash keyingi bosqichda sozlanadi.</span>
+              <span class="text-[12px] text-white/65">Ma’lumotlaringiz xavfsiz qabul qilinadi.</span>
             </div>
           </form>
         </div>
@@ -1160,24 +1160,55 @@
       }
       renderChips();
 
+      const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzEyCP2ODnRZ58C11D9QdSR8bolNkJG9fRCX-hMNVjASFOJIzULQQGRVfSZuco1gww/exec';
       const contactForm = document.getElementById('contact-form');
       const feedback = document.getElementById('form-feedback');
-      contactForm.addEventListener('submit', (e) => {
+      const submitBtn = document.getElementById('submit-btn');
+
+      contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('user-name').value.trim();
         const contact = document.getElementById('user-contact').value.trim();
+        const message = document.getElementById('user-message').value.trim();
+
         if (!name || !contact) {
           feedback.className = 'text-[13.5px] rounded-xl px-4 py-3 border border-[#e84a1a]/50 bg-[#e84a1a]/10 text-[#ffb199]';
           feedback.textContent = 'Iltimos, ismingiz va bog‘lanish uchun telefon yoki Telegram manzilingizni kiriting.';
           return;
         }
+
         const chosen = Array.from(selectedServices).join(', ');
-        feedback.className = 'text-[13.5px] rounded-xl px-4 py-3 border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
-        feedback.textContent = `Rahmat, ${name}! So‘rovingiz (${chosen}) ko‘rib chiqish uchun qabul qilindi. Tez orada ${contact} orqali bog‘lanamiz.`;
-        contactForm.reset();
-        selectedServices.clear();
-        selectedServices.add('Strategiya');
-        renderChips();
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Yuborilmoqda...</span>';
+        feedback.className = 'hidden';
+
+        try {
+          await fetch(SHEETS_ENDPOINT, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              name,
+              contact,
+              services: chosen,
+              message
+            })
+          });
+
+          feedback.className = 'text-[13.5px] rounded-xl px-4 py-3 border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
+          feedback.textContent = `Rahmat, ${name}! So‘rovingiz (${chosen}) qabul qilindi. Tez orada ${contact} orqali bog‘lanamiz.`;
+          contactForm.reset();
+          selectedServices.clear();
+          selectedServices.add('Strategiya');
+          renderChips();
+        } catch (err) {
+          feedback.className = 'text-[13.5px] rounded-xl px-4 py-3 border border-[#e84a1a]/50 bg-[#e84a1a]/10 text-[#ffb199]';
+          feedback.textContent = 'Yuborishda xatolik yuz berdi. Internet aloqasini tekshirib, qayta urinib ko‘ring.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
       });
 
       // 4. Mobile menu toggle
