@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RISER agency — Reklama va Marketing Agentligi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b83009'/%3E%3Cstop offset='55%25' stop-color='%23e84a1a'/%3E%3Cstop offset='100%25' stop-color='%23ff622e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cg transform='translate(20,27) scale(0.88)'%3E%3Cpath d='M0 0 H74 L100 22 V42 H73 L52 21 H21 L0 0 Z' fill='%23FFFFFF'/%3E%3Cpath d='M0 20 H21 V52 L42 73 V84 H21 L0 64 V20 Z' fill='%23FFFFFF'/%3E%3Cpath d='M42 42 H76 L100 63 V84 H63 L42 63 V42 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b83009'/%3E%3Cstop offset='55%25' stop-color='%23e84a1a'/%3E%3Cstop offset='100%25' stop-color='%23ff622e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cg transform='translate(20,27) scale(0.88)'%3E%3Cpath d='M0 0 H74 L100 22 V42 H73 L52 21 H21 L0 0 Z' fill='%23FFFFFF'/%3E%3Cpath d='M0 20 H21 V52 L42 73 V84 H21 L0 64 V20 Z' fill='%23FFFFFF'/%3E%3Cpath d='M42 42 H76 L100 63 V84 H63 L42 63 V42 Z' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0705;
+      --surface: #170d09;
+      --ember: #e84a1a;
+      --ember-bright: #ff622e;
+      --ember-deep: #b83009;
+      --text: #f9f6f2;
+      --muted: rgba(249, 246, 242, 0.68);
+      --line: rgba(232, 74, 26, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: auto; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+    }
+
+    /* Desktop-only custom geometric R cursor */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-custom-cursor,
+      html.has-custom-cursor body,
+      html.has-custom-cursor a,
+      html.has-custom-cursor button,
+      html.has-custom-cursor input,
+      html.has-custom-cursor textarea,
+      html.has-custom-cursor select,
+      html.has-custom-cursor [role="button"] {
+        cursor: none !important;
+      }
+
+      #riser-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 26px;
+        height: 22px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-100px, -100px, 0);
+        will-change: transform, opacity;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        mix-blend-mode: normal;
+      }
+
+      #riser-cursor.is-visible {
+        opacity: 1;
+      }
+
+      #riser-cursor svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        filter: drop-shadow(0 0 8px rgba(232, 74, 26, 0.45));
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+      }
+
+
+
+      #riser-cursor-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 260px;
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 1;
+        background: radial-gradient(circle, rgba(232, 74, 26, 0.14) 0%, rgba(232, 74, 26, 0) 68%);
+        transform: translate3d(-400px, -400px, 0);
+        will-change: transform;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      #riser-cursor-glow.is-visible {
+        opacity: 1;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #riser-cursor,
+      #riser-cursor-glow {
+        display: none !important;
+      }
+    }
+
+    /* Film grain texture for tactile editorial finish */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0; display: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Signature obsidian-to-ember hero glow */
+    .hero-ember-glow {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+    }
+
+    /* Continuous seamless 50/50 obsidian & burnt-orange ambient canvas across the entire page */
+    .page-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #0b0706;
+    }
+
+    .ambient-orb-1 {
+      position: absolute;
+      width: 78vw;
+      height: 78vw;
+      right: -24vw;
+      top: -12vh;
+      background: radial-gradient(circle, rgba(232, 74, 26, 0.56) 0%, rgba(176, 44, 10, 0.28) 38%, rgba(11, 7, 6, 0) 72%);
+      filter: blur(36px);
+      animation: emberDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .ambient-orb-2 {
+      position: absolute;
+      width: 68vw;
+      height: 68vw;
+      left: -22vw;
+      bottom: -18vh;
+      background: radial-gradient(circle, rgba(232, 74, 26, 0.38) 0%, rgba(140, 32, 8, 0.16) 42%, rgba(11, 7, 6, 0) 74%);
+      filter: blur(42px);
+      animation: slashFloat 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .ember-beam {
+      position: absolute;
+      width: 110vw;
+      height: 92vh;
+      right: -24vw;
+      bottom: -18vh;
+      background:
+        radial-gradient(ellipse 58% 54% at 72% 72%, rgba(242, 82, 28, 0.80) 0%, rgba(208, 56, 14, 0.48) 36%, rgba(118, 28, 6, 0.18) 62%, transparent 82%);
+      filter: blur(28px);
+      transform-origin: 68% 70%;
+      animation: emberDrift 11s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .ember-slash {
+      position: absolute;
+      width: 62vw;
+      height: 120vh;
+      right: -8vw;
+      top: -16vh;
+      background: linear-gradient(120deg, transparent 24%, rgba(232, 74, 26, 0.20) 50%, rgba(255, 86, 30, 0.38) 72%, transparent 94%);
+      filter: blur(34px);
+      transform: rotate(14deg);
+      animation: slashFloat 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    /* Animated sliding pill inside top navbar */
+    .nav-shell {
+      position: relative;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(14, 8, 6, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    #nav-active-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(232, 74, 26, 0.92), rgba(255, 98, 46, 0.85));
+      box-shadow: 0 0 18px rgba(232, 74, 26, 0.42);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      z-index: 1;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      color: rgba(249, 246, 242, 0.72);
+      transition: color 0.28s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .nav-link.is-active {
+      color: #ffffff;
+    }
+
+    .mobile-nav-link.is-active {
+      color: #ff622e;
+      padding-left: 10px;
+    }
+
+    .mobile-nav-link {
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    /* Section arrival pulse when jumped via navbar */
+    @keyframes sectionFocusGlow {
+      0% { opacity: 0.85; }
+      100% { opacity: 1; }
+    }
+
+    .section-arriving {
+      animation: sectionFocusGlow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-item.is-open {
+      background: linear-gradient(90deg, rgba(232, 74, 26, 0.16) 0%, rgba(232, 74, 26, 0.05) 60%, transparent 100%);
+    }
+
+    .case-card-warm {
+      background: linear-gradient(155deg, rgba(232, 74, 26, 0.14) 0%, rgba(16, 9, 7, 0.78) 54%, rgba(232, 74, 26, 0.10) 100%);
+      border-color: rgba(255, 112, 62, 0.42);
+    }
+
+    .case-card-warm:hover {
+      background: linear-gradient(155deg, rgba(255, 94, 38, 0.26) 0%, rgba(24, 11, 7, 0.94) 50%, rgba(255, 94, 38, 0.2) 100%);
+      border-color: rgba(255, 98, 40, 0.78);
+      box-shadow: 0 0 36px rgba(232, 74, 26, 0.24);
+    }
+
+    @keyframes emberDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-3vw, -2.5vh, 0) scale(1.06); }
+    }
+
+    @keyframes slashFloat {
+      0% { transform: rotate(12deg) translate3d(0, 0, 0); opacity: 0.72; }
+      100% { transform: rotate(18deg) translate3d(-2vw, 3vh, 0); opacity: 0.95; }
+    }
+
+    /* Monumental RISER wordmark matching reference gradient fade */
+    .riser-wordmark {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.82;
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 68%, rgba(255, 240, 232, 0.82) 88%, rgba(255, 220, 200, 0.42) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Accordion smooth height */
+    .service-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .service-item.is-open .service-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .service-body > div {
+      overflow: hidden;
+    }
+
+    .service-item .service-arrow {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+
+    .service-item.is-open .service-arrow {
+      transform: rotate(45deg);
+      color: var(--ember-bright);
+    }
+
+    /* Subtle nav underline on scroll */
+    header.is-scrolled {
+      background: rgba(14, 8, 6, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: none;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Button shimmer */
+    .btn-ember {
+      border: 1px solid rgba(255, 98, 40, 0.85);
+      color: #ffffff;
+      background: rgba(232, 74, 26, 0.28);
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.2s ease;
+    }
+
+    .btn-ember:hover {
+      background: var(--ember);
+      border-color: var(--ember-bright);
+      color: #ffffff;
+      box-shadow: 0 0 28px rgba(232, 74, 26, 0.42);
+      transform: translateY(-1px);
+    }
+
+    /* Subtle progress bar along process line */
+    #process-fill {
+      transition: transform 0.15s linear;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    @media (max-width: 767px) {
+      #process-fill {
+        transform-origin: top center;
+        transform: scaleY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ember-beam, .ember-slash {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#0c0705] text-[#f9f6f2] selection:bg-[#e84a1a] selection:text-white">
+
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="page-ambient" aria-hidden="true">
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
+  </div>
+  <div id="riser-cursor-glow" aria-hidden="true"></div>
+  <!-- Exact geometric R cursor from ikon.png (desktop only) -->
+  <div id="riser-cursor" aria-hidden="true">
+    <svg shape-rendering="geometricPrecision" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 H74 L100 22 V42 H73 L52 21 H21 L0 0 Z" fill="#FFFFFF"/>
+      <path d="M0 20 H21 V52 L42 73 V84 H21 L0 64 V20 Z" fill="#FFFFFF"/>
+      <path d="M42 42 H76 L100 63 V84 H63 L42 63 V42 Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- Minimal sticky top navigation -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 h-[76px] flex items-center justify-between">
+      <!-- Brand logo mark (matches ikon.png geometry) -->
+      <a href="#hero" class="flex items-center gap-2.5 group" aria-label="RISER agency bosh sahifa">
+        <svg shape-rendering="geometricPrecision" class="w-8 h-[27px] shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0 H74 L100 22 V42 H73 L52 21 H21 L0 0 Z" fill="#FFFFFF"/>
+          <path d="M0 20 H21 V52 L42 73 V84 H21 L0 64 V20 Z" fill="#FFFFFF"/>
+          <path d="M42 42 H76 L100 63 V84 H63 L42 63 V42 Z" fill="#FFFFFF"/>
+        </svg>
+        <div class="leading-none">
+          <div class="flex items-start gap-0.5">
+            <span class="font-bold tracking-tight text-[19px] text-white" style="font-family: 'Space Grotesk', sans-serif;">RISER</span>
+            <span class="text-[9px] text-white/80 mt-0.5">®</span>
+          </div>
+          <span class="block text-[10px] tracking-[0.18em] text-white/65 font-medium -mt-0.5">agency</span>
+        </div>
+      </a>
+
+      <!-- Center nav links with animated active pill (desktop & tablet) -->
+      <nav id="desktop-nav" class="nav-shell hidden md:flex items-center gap-1 text-[13.5px] font-medium" aria-label="Asosiy navigatsiya">
+        <span id="nav-active-pill" aria-hidden="true"></span>
+        <a href="#xizmatlar" data-section="xizmatlar" class="nav-link">Xizmatlar</a>
+        <a href="#keyslar" data-section="keyslar" class="nav-link">Keyslar</a>
+        <a href="#jarayon" data-section="jarayon" class="nav-link">Jarayon</a>
+        <a href="#loyihalar" data-section="loyihalar" class="nav-link">Loyihalar</a>
+        <a href="#aloqa" data-section="aloqa" class="nav-link">Aloqa</a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <a href="#aloqa" class="btn-ember hidden sm:inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-[13px] font-medium">
+          <span>Boshlash</span>
+          <span aria-hidden="true" class="text-[12px] leading-none">↗</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 text-white hover:border-[#e84a1a] transition-colors" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 8h16M4 16h16" stroke-linecap="round"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile slide-down menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-[#0a0807]/95 backdrop-blur-xl border-b border-white/10 px-5 pt-2 pb-6">
+      <nav class="flex flex-col divide-y divide-white/10 text-[16px] font-medium">
+        <a href="#xizmatlar" data-section="xizmatlar" class="mobile-nav-link py-4 text-white/85 hover:text-[#ff5c28]">Xizmatlar</a>
+        <a href="#keyslar" data-section="keyslar" class="mobile-nav-link py-4 text-white/85 hover:text-[#ff5c28]">Keyslar</a>
+        <a href="#jarayon" data-section="jarayon" class="mobile-nav-link py-4 text-white/85 hover:text-[#ff5c28]">Jarayon</a>
+        <a href="#loyihalar" data-section="loyihalar" class="mobile-nav-link py-4 text-white/85 hover:text-[#ff5c28]">Loyihalar</a>
+        <a href="#aloqa" data-section="aloqa" class="mobile-nav-link py-4 text-white/85 hover:text-[#ff5c28]">Aloqa</a>
+      </nav>
+      <a href="#aloqa" class="mobile-nav-link mt-4 btn-ember w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[14px] font-medium">
+        <span>Loyiha boshlash</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 overflow-x-clip">
+    <!-- HERO SECTION (Faithfully matching image_653c68.jpg) -->
+    <section id="hero" class="relative min-h-[100svh] flex flex-col justify-between pt-[96px] pb-8 px-5 sm:px-8 lg:px-14">
+      <div class="hero-ember-glow" aria-hidden="true">
+        <div class="ember-beam" id="ember-beam"></div>
+        <div class="ember-slash" id="ember-slash"></div>
+      </div>
+
+      <!-- Spacer -->
+      <div class="h-4 sm:h-8"></div>
+
+      <!-- Monumental RISER + Layered Uzbek Headline -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto my-auto py-8 sm:py-10">
+        <!-- Giant display wordmark -->
+        <div id="hero-wordmark-wrap" class="relative overflow-visible mb-[-0.14em] sm:mb-[-0.16em] lg:mb-[-0.19em]">
+          <h1 class="riser-wordmark text-[23vw] sm:text-[21.5vw] lg:text-[min(21vw,310px)] tracking-[-0.055em] leading-[0.82] whitespace-nowrap">
+            RISER
+          </h1>
+        </div>
+
+        <!-- Crisp layered value proposition -->
+        <div class="relative z-20 max-w-[780px] pt-2 sm:pt-3 reveal is-in">
+          <p class="text-[28px] sm:text-[42px] lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+            Reklama va Marketing Agentligi — brendingizni yuqoriga ko‘taramiz
+          </p>
+          <p class="mt-5 text-[11px] sm:text-[12px] tracking-[0.22em] uppercase text-white/75 font-medium">
+            RISER — Digital &amp; Branding Studio
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom minimalist hairline service index (01–05) -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto pt-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:items-center lg:justify-between gap-y-3 gap-x-4 text-[13px] sm:text-[13.5px]">
+          <button type="button" data-jump-service="0" class="hero-service-link text-left inline-flex items-baseline gap-2 text-white/90 hover:text-white transition-colors group">
+            <span class="text-[11px] text-white/85 font-mono">01</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">Strategiya</span>
+          </button>
+          <span class="hidden lg:inline text-white/62" aria-hidden="true">·</span>
+          <button type="button" data-jump-service="1" class="hero-service-link text-left inline-flex items-baseline gap-2 text-white/90 hover:text-white transition-colors group">
+            <span class="text-[11px] text-white/85 font-mono">02</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">Brending</span>
+          </button>
+          <span class="hidden lg:inline text-white/62" aria-hidden="true">·</span>
+          <button type="button" data-jump-service="2" class="hero-service-link text-left inline-flex items-baseline gap-2 text-white/90 hover:text-white transition-colors group">
+            <span class="text-[11px] text-white/85 font-mono">03</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">Target &amp; Reklama</span>
+          </button>
+          <span class="hidden lg:inline text-white/62" aria-hidden="true">·</span>
+          <button type="button" data-jump-service="3" class="hero-service-link text-left inline-flex items-baseline gap-2 text-white/90 hover:text-white transition-colors group">
+            <span class="text-[11px] text-white/85 font-mono">04</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">SMM &amp; Kontent</span>
+          </button>
+          <span class="hidden lg:inline text-white/62" aria-hidden="true">·</span>
+          <button type="button" data-jump-service="4" class="hero-service-link text-left inline-flex items-baseline gap-2 text-white/90 hover:text-white transition-colors group col-span-2 sm:col-span-1">
+            <span class="text-[11px] text-white/85 font-mono">05</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">Veb-saytlar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION (Minimalist Interactive Accordion) -->
+    <section id="xizmatlar" class="relative py-28 sm:py-36 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 mb-16 sm:mb-20 reveal">
+          <div class="lg:col-span-5">
+            <p class="text-[11.5px] tracking-[0.22em] uppercase text-[#ff5c28] font-medium mb-4">Xizmatlar</p>
+            <h2 class="text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+              Biznesingizni o‘stirish uchun kerakli barcha yechim
+            </h2>
+          </div>
+          <div class="lg:col-span-5 lg:col-start-8 flex items-end">
+            <p class="text-[15.5px] leading-relaxed text-white/80">
+              Ortiqcha jarayonlarsiz — faqat o‘lchanadigan natija, kuchli vizual uslub va mijoz oqimini ko‘paytiradigan marketing tizimi.
+            </p>
+          </div>
+        </div>
+
+        <div id="services-list" class="border-t border-[#e84a1a]/28 divide-y divide-[#e84a1a]/20 reveal">
+          <!-- Populated dynamically via JS so hero buttons and accordion share one state -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED CASES / DIRECTIONS SECTION -->
+    <section id="keyslar" class="relative py-28 sm:py-36 px-5 sm:px-8 lg:px-14">
+      <div class="pointer-events-none absolute -right-32 top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[#e84a1a]/20 blur-[130px]" aria-hidden="true"></div>
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 sm:mb-16 reveal">
+          <div>
+            <p class="text-[11.5px] tracking-[0.22em] uppercase text-[#ff5c28] font-medium mb-4">Yo‘nalishlar &amp; Keyslar</p>
+            <h2 class="text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+              G‘oyadan natijagacha
+            </h2>
+          </div>
+          <p class="text-[13px] text-white/85 max-w-[290px]">
+            Quyida agentlik ish uslubini ko‘rsatuvchi namuna loyiha yo‘nalishlari keltirilgan.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 reveal" id="cases-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section id="jarayon" class="relative py-28 sm:py-36 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="mb-16 sm:mb-20 reveal">
+          <p class="text-[11.5px] tracking-[0.22em] uppercase text-[#ff5c28] font-medium mb-4">Ish jarayoni</p>
+          <h2 class="text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08] text-white max-w-[680px]">
+            To‘rt oddiy qadam bilan tizimli natija
+          </h2>
+        </div>
+
+        <div class="relative reveal">
+          <!-- Progress rail -->
+          <div class="hidden md:block relative h-[2px] bg-[#e84a1a]/28 mb-12">
+            <div id="process-fill" class="absolute inset-0 h-[2px] bg-[#ff622e] shadow-[0_0_12px_rgba(255,98,46,0.85)]"></div>
+          </div>
+
+          <div class="grid md:grid-cols-4 gap-10 md:gap-8">
+            <div class="relative">
+              <span class="block text-[12px] font-mono text-[#ff5c28] mb-3">01</span>
+              <h3 class="text-[20px] font-semibold text-white mb-2.5 tracking-[-0.02em]">Brif &amp; Tahlil</h3>
+              <p class="text-[14.5px] leading-relaxed text-white/75">
+                Biznes maqsadingiz, auditoriya va raqobatchilarni qisqa muloqot orqali chuqur o‘rganamiz.
+              </p>
+            </div>
+            <div class="relative">
+              <span class="block text-[12px] font-mono text-[#ff5c28] mb-3">02</span>
+              <h3 class="text-[20px] font-semibold text-white mb-2.5 tracking-[-0.02em]">Strategiya</h3>
+              <p class="text-[14.5px] leading-relaxed text-white/75">
+                Aniq reklama kanallari, kreativ g‘oya, vizual uslub va o‘lchanadigan KPI rejasi tuziladi.
+              </p>
+            </div>
+            <div class="relative">
+              <span class="block text-[12px] font-mono text-[#ff5c28] mb-3">03</span>
+              <h3 class="text-[20px] font-semibold text-white mb-2.5 tracking-[-0.02em]">Ishga tushirish</h3>
+              <p class="text-[14.5px] leading-relaxed text-white/75">
+                Dizayn, kontent, sayt va pullik reklamalar bir vaqtda ishga tushirilib, doimiy nazoratga olinadi.
+              </p>
+            </div>
+            <div class="relative">
+              <span class="block text-[12px] font-mono text-[#ff5c28] mb-3">04</span>
+              <h3 class="text-[20px] font-semibold text-white mb-2.5 tracking-[-0.02em]">O‘sish &amp; Analitika</h3>
+              <p class="text-[14.5px] leading-relaxed text-white/75">
+                Eng samarali reklamalar kuchaytiriladi, samarasizlari o‘chiriladi — daromad bosqichma-bosqich oshiriladi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / PORTFOLIO SECTION -->
+    <section id="loyihalar" class="relative py-28 sm:py-36 px-5 sm:px-8 lg:px-14">
+      <div class="pointer-events-none absolute -left-32 top-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-[#e84a1a]/18 blur-[120px]" aria-hidden="true"></div>
+      <div class="max-w-[1440px] mx-auto relative z-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+          <div>
+            <p class="text-[11.5px] tracking-[0.22em] uppercase text-[#ff5c28] font-medium mb-4">Loyihalar</p>
+            <h2 class="text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08] text-white">
+              Biz qilgan ishlar va konseptlar
+            </h2>
+          </div>
+          <!-- Minimalist category filter pills -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Loyihalarni saralash">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid md:grid-cols-2 gap-6 sm:gap-7 reveal">
+          <!-- Populated via JS -->
+        </div>
+
+        <p class="mt-8 text-[12.5px] text-white/62 reveal">
+          Yuqoridagi ishlar namuna konseptlar sifatida joylangan — ularni keyinchalik o‘zingizning real loyiha rasmlari va havolalaringiz bilan osongina almashtirish mumkin.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="aloqa" class="relative py-28 sm:py-36 px-5 sm:px-8 lg:px-14">
+      <div class="pointer-events-none absolute left-1/2 -bottom-36 -translate-x-1/2 w-[820px] h-[420px] rounded-full bg-[#e84a1a]/24 blur-[130px]" aria-hidden="true"></div>
+
+      <div class="max-w-[1440px] mx-auto relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-6 reveal">
+          <p class="text-[11.5px] tracking-[0.22em] uppercase text-[#ff5c28] font-medium mb-4">Aloqa</p>
+          <h2 class="text-[36px] sm:text-[52px] font-semibold tracking-[-0.035em] leading-[1.04] text-white">
+            Loyihangizni birgalikda ko‘taramiz
+          </h2>
+          <p class="mt-6 text-[15.5px] leading-relaxed text-white/80 max-w-[440px]">
+            Qisqa ma’lumot qoldiring. Biz vazifangizni ko‘rib chiqib, amaliy yechim va taxminiy reja bilan bog‘lanamiz.
+          </p>
+          <div class="mt-10 pt-8 border-t border-[#e84a1a]/25 flex flex-wrap gap-x-10 gap-y-4 text-[14px]">
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.18em] text-white/62 mb-1">Yo‘nalish</span>
+              <span class="text-white/85">Reklama &amp; Digital Marketing</span>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.18em] text-white/62 mb-1">Javob vaqti</span>
+              <span class="text-white/85">Ish kunlari 24 soat ichida</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal">
+          <form id="contact-form" class="space-y-6 bg-gradient-to-br from-[#e84a1a]/14 via-[#140a07]/90 to-[#e84a1a]/10 backdrop-blur-md border border-[#e84a1a]/35 rounded-2xl p-6 sm:p-9 shadow-[0_0_48px_rgba(232,74,26,0.12)]" novalidate>
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="user-name" class="block text-[12px] tracking-[0.06em] text-white/75 mb-2">Ismingiz</label>
+                <input id="user-name" type="text" required placeholder="Masalan, Jasur" class="w-full bg-transparent border-b border-white/20 focus:border-[#ff5c28] outline-none py-2.5 text-[15px] text-white placeholder:text-white/25 transition-colors" />
+              </div>
+              <div>
+                <label for="user-contact" class="block text-[12px] tracking-[0.06em] text-white/75 mb-2">Telefon yoki Telegram</label>
+                <input id="user-contact" type="text" required placeholder="+998 90 000 00 00" class="w-full bg-transparent border-b border-white/20 focus:border-[#ff5c28] outline-none py-2.5 text-[15px] text-white placeholder:text-white/25 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-[12px] tracking-[0.06em] text-white/75 mb-3">Qaysi xizmat kerak?</span>
+              <div id="service-chips" class="flex flex-wrap gap-2">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <div>
+              <label for="user-message" class="block text-[12px] tracking-[0.06em] text-white/75 mb-2">Loyiha haqida qisqacha</label>
+              <textarea id="user-message" rows="3" placeholder="Brendingiz, maqsad yoki savolingiz..." class="w-full bg-transparent border-b border-white/20 focus:border-[#ff5c28] outline-none py-2.5 text-[15px] text-white placeholder:text-white/25 transition-colors resize-none"></textarea>
+            </div>
+
+            <div id="form-feedback" class="hidden text-[13.5px] rounded-xl px-4 py-3 border"></div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#e84a1a] hover:bg-[#ff5c28] text-white font-medium text-[14px] px-7 py-3.5 transition-all duration-300 shadow-[0_0_24px_rgba(232,74,26,0.3)] hover:shadow-[0_0_32px_rgba(255,92,40,0.5)]">
+                <span>Ariza yuborish</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <span class="text-[12px] text-white/62">Demo forma — serverga ulash keyingi bosqichda sozlanadi.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="relative z-10 py-12 px-5 sm:px-8 lg:px-14">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-white/85">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-[17px]" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0 H74 L100 22 V42 H73 L52 21 H21 L0 0 Z" fill="#FFFFFF"/>
+          <path d="M0 20 H21 V52 L42 73 V84 H21 L0 64 V20 Z" fill="#FFFFFF"/>
+          <path d="M42 42 H76 L100 63 V84 H63 L42 63 V42 Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="text-white/80 font-medium">RISER agency®</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#xizmatlar" class="hover:text-white transition-colors">Xizmatlar</a>
+        <a href="#keyslar" class="hover:text-white transition-colors">Keyslar</a>
+        <a href="#loyihalar" class="hover:text-white transition-colors">Loyihalar</a>
+        <a href="#aloqa" class="hover:text-white transition-colors">Aloqa</a>
+      </div>
+      <p>© 2026 RISER agency. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Case Detail Modal -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-[620px] bg-[#100e0d] border border-white/15 rounded-2xl p-6 sm:p-9 shadow-2xl">
+      <button id="modal-close" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-[#e84a1a] flex items-center justify-center transition-colors" aria-label="Yopish">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <p id="modal-tag" class="text-[11px] tracking-[0.2em] uppercase text-[#ff5c28] font-medium mb-3"></p>
+      <h3 id="modal-title" class="text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] text-white mb-4 pr-10"></h3>
+      <p id="modal-summary" class="text-[15px] leading-relaxed text-white/65 mb-6"></p>
+      <div class="border-t border-[#e84a1a]/25 pt-5 space-y-3" id="modal-steps"></div>
+      <div class="mt-8 flex items-center justify-between gap-4">
+        <span class="text-[12px] text-white/62">Namuna konsept — real ma’lumotlaringiz bilan almashtiriladi.</span>
+        <a href="#aloqa" id="modal-cta" class="btn-ember inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-[13px] font-medium shrink-0">
+          <span>Muhokama qilish</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SERVICES = [
+        {
+          id: '01',
+          title: 'Strategiya',
+          short: 'Bozor tahlili, joylashuv va aniq o‘sish rejasi.',
+          details: 'Raqobatchilarni o‘rganamiz, maqsadli auditoriya portretini tuzamiz va brendingiz qaysi kanallarda qanday xabar bilan maksimal natija olishini rejalashtiramiz.',
+          outputs: ['Bozor & raqobatchi auditi', 'Auditoriya segmentatsiyasi', 'Choraklik marketing xaritasi']
+        },
+        {
+          id: '02',
+          title: 'Brending',
+          short: 'Esda qoladigan logotip, firma uslubi va vizual til.',
+          details: 'Kompaniyangizni olomondan ajratib turadigan yaxlit brend qiyofasini yaratamiz — nomi va shioridan tortib qadoq hamda taqdimot dizaynigacha.',
+          outputs: ['Logotip & belgilar tizimi', 'Rang, shrift va brandbook', 'Taqdimot & qadoq dizayni']
+        },
+        {
+          id: '03',
+          title: 'Target & Reklama',
+          short: 'Instagram, Telegram va qidiruvda aniq mijoz oqimi.',
+          details: 'Byudjetni bekorga sarflamasdan, aynan xarid qilishga tayyor auditoriyaga mo‘ljallangan reklama kampaniyalarini yoqamiz va har kuni optimallashtiramiz.',
+          outputs: ['Meta Ads & Telegram Ads', 'Google Ads / Yandex Direct', 'Kunlik KPI & ROI tahlili']
+        },
+        {
+          id: '04',
+          title: 'SMM & Kontent',
+          short: 'Sotuvchi postlar, Reels, dizayn va jonli auditoriya.',
+          details: 'Sahifangizni shunchaki chiroyli vitrina emas, balki mijoz ishonchini uyg‘otib, murojaat olib keladigan faol media maydonga aylantiramiz.',
+          outputs: ['Kontent reja & kopirayting', 'Reels & video ssenariy', 'Vizual dizayn & montaj']
+        },
+        {
+          id: '05',
+          title: 'Veb-saytlar',
+          short: 'Tezkor, minimalistik va zamonaviy raqamli sahifalar.',
+          details: 'Reklamadan kelgan mijozni yo‘qotmasdan qabul qiluvchi, barcha qurilmalarda birdek tez ishlaydigan lendinglar, korporativ saytlar va Telegram botlar yaratamiz.',
+          outputs: ['Lending & korporativ sayt', 'Mobil & desktop moslashuv', 'Analitika & CRM ulash']
+        }
+      ];
+
+      const CASES = [
+        {
+          tag: 'Namuna yo‘nalish · Brending & Ishga tushirish',
+          title: 'Yangi mahsulotni bozorga olib chiqish',
+          metric: 'To‘liq sikl',
+          summary: 'Noldan boshlanayotgan mahsulot uchun vizual identifikatsiya, sotuvchi lending va dastlabki 60 kunlik reklama kampaniyasini yagona g‘oya ostida birlashtirish.',
+          steps: [
+            'Mahsulot qiymatini ajratib ko‘rsatuvchi brend uslubi va shior',
+            'Konversiyaga yo‘naltirilgan bir sahifali sayt',
+            'Meta Ads va Telegram kanallari orqali test va kengaytirish'
+          ]
+        },
+        {
+          tag: 'Namuna yo‘nalish · Performance & Target',
+          title: 'Savdo oqimini tizimli oshirish',
+          metric: 'ROI fokus',
+          summary: 'Mavjud biznes uchun samarasiz reklama xarajatlarini qisqartirib, sifatli murojaatlar (lidlar) sonini barqaror oshirish tizimini qurish.',
+          steps: [
+            'Eski reklama kabinetlari va voronka auditi',
+            'Yangi kreativ roliklar va A/B test kampaniyalari',
+            'Har haftalik raqamli hisobot va byudjet optimallashtirish'
+          ]
+        },
+        {
+          tag: 'Namuna yo‘nalish · SMM & Digital',
+          title: 'Ijtimoiy tarmoqlarda brend nufuzi',
+          metric: 'Media uslub',
+          summary: 'Brendni o‘z sohasida ekspert va zamonaviy yetakchi sifatida shakllantirish uchun yaxlit vizual estetika va muntazam video kontent.',
+          steps: [
+            'Oylik strategik kontent arxitekturasi',
+            'Minimalistik dizayn shablonlari va dinamik Reels',
+            'Auditoriya bilan ishlash va ishonchni sotuvga aylantirish'
+          ]
+        }
+      ];
+
+      // 1. Render Services Accordion
+      const servicesList = document.getElementById('services-list');
+      let openServiceIdx = 0;
+
+      function renderServices() {
+        servicesList.innerHTML = SERVICES.map((s, idx) => {
+          const isOpen = idx === openServiceIdx;
+          return `
+            <div class="service-item ${isOpen ? 'is-open' : ''} transition-colors hover:bg-white/[0.02]" data-index="${idx}">
+              <button type="button" class="service-toggle w-full py-7 sm:py-8 flex items-center justify-between gap-4 text-left" aria-expanded="${isOpen}">
+                <div class="flex items-baseline gap-5 sm:gap-10">
+                  <span class="text-[12px] font-mono text-[#ff5c28]">${s.id}</span>
+                  <div>
+                    <h3 class="text-[22px] sm:text-[30px] font-semibold tracking-[-0.025em] text-white">${s.title}</h3>
+                    <p class="mt-1 text-[14px] text-white/70 sm:hidden">${s.short}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-8">
+                  <span class="hidden sm:block text-[14.5px] text-white/70 max-w-[300px] text-right">${s.short}</span>
+                  <span class="service-arrow text-[22px] text-white/70 leading-none select-none" aria-hidden="true">+</span>
+                </div>
+              </button>
+              <div class="service-body">
+                <div>
+                  <div class="pb-8 pl-9 sm:pl-[68px] pr-4 grid md:grid-cols-12 gap-6 items-start">
+                    <p class="md:col-span-7 text-[15px] leading-relaxed text-white/85">${s.details}</p>
+                    <ul class="md:col-span-5 space-y-2 text-[13.5px] text-white/75">
+                      ${s.outputs.map(o => `<li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#e84a1a] shrink-0"></span><span>${o}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        servicesList.querySelectorAll('.service-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.closest('.service-item').dataset.index);
+            openServiceIdx = openServiceIdx === idx ? -1 : idx;
+            renderServices();
+          });
+        });
+      }
+
+      renderServices();
+
+      // Hero bottom quick-jump buttons open selected service
+      document.querySelectorAll('.hero-service-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openServiceIdx = Number(btn.dataset.jumpService);
+          renderServices();
+          smoothScrollToSection(document.getElementById('xizmatlar'), 'xizmatlar');
+        });
+      });
+
+      // 2. Render Cases Grid & Modal
+      const casesGrid = document.getElementById('cases-grid');
+      const modal = document.getElementById('case-modal');
+      const modalTag = document.getElementById('modal-tag');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalSteps = document.getElementById('modal-steps');
+      const modalClose = document.getElementById('modal-close');
+      const modalCta = document.getElementById('modal-cta');
+
+      casesGrid.innerHTML = CASES.map((c, idx) => `
+        <button type="button" data-case="${idx}" class="case-card case-card-warm group text-left relative rounded-2xl border p-7 flex flex-col justify-between min-h-[270px] transition-all duration-300 overflow-hidden">
+          <div class="pointer-events-none absolute -right-16 -bottom-16 w-48 h-48 rounded-full bg-[#e84a1a]/0 group-hover:bg-[#e84a1a]/22 blur-[50px] transition-all duration-500"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-8">
+              <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#ff5c28]">${c.metric}</span>
+              <span class="text-white/62 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[15px]" aria-hidden="true">↗</span>
+            </div>
+            <h3 class="text-[22px] font-semibold tracking-[-0.025em] leading-[1.2] text-white mb-3">${c.title}</h3>
+            <p class="text-[14px] leading-relaxed text-white/75">${c.summary}</p>
+          </div>
+          <span class="relative z-10 mt-6 text-[12px] text-white/85 group-hover:text-white/80 transition-colors">Batafsil ko‘rish</span>
+        </button>
+      `).join('');
+
+      function openModal(idx) {
+        const c = CASES[idx];
+        modalTag.textContent = c.tag;
+        modalTitle.textContent = c.title;
+        modalSummary.textContent = c.summary;
+        modalSteps.innerHTML = c.steps.map((st, i) => `
+          <div class="flex items-start gap-3 text-[14px] text-white/75">
+            <span class="font-mono text-[11.5px] text-[#ff5c28] mt-0.5">0${i + 1}</span>
+            <span>${st}</span>
+          </div>
+        `).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      casesGrid.querySelectorAll('.case-card').forEach(btn => {
+        btn.addEventListener('click', () => openModal(Number(btn.dataset.case)));
+      });
+      modalClose.addEventListener('click', closeModal);
+      modalCta.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      // 2b. Render Portfolio Projects Grid with Filters
+      const PROJECT_FILTERS = ['Barchasi', 'Brending', 'SMM & Kontent', 'Target & Reklama', 'Veb-saytlar'];
+      const PROJECTS = [
+        {
+          id: 'p1',
+          category: 'Brending',
+          year: '2026',
+          title: 'Minimalistik Brand Identity',
+          subtitle: 'Logotip, rang tizimi, qadoq va brandbook',
+          visualType: 'identity',
+          tag: 'Namuna loyiha · Brending',
+          summary: 'Yangi mahalliy brend uchun zamonaviy geometrik logotip, rang palitrasi, shrift juftligi va ijtimoiy tarmoqlarda yagona vizual til ishlab chiqildi.',
+          steps: [
+            'Bozordagi asosiy raqobatchilar vizual tahlili',
+            'Geometrik belgi va asosiy/ikkilamchi ranglar tizimi',
+            'Qadoq, vizitka va Instagram shablonlari jamlanmasi'
+          ]
+        },
+        {
+          id: 'p2',
+          category: 'Veb-saytlar',
+          year: '2026',
+          title: 'Kreativ Agentlik Landingi',
+          subtitle: 'Tezkor responsive UI, animatsiya va forma',
+          visualType: 'web',
+          tag: 'Namuna loyiha · Veb-saytlar',
+          summary: 'Desktop, planshet va telefonga mukammal moslashuvchi, yuqori tezlikda yuklanadigan va mijozni arizaga yo‘naltiruvchi bir sahifali sayt.',
+          steps: [
+            'Minimalistik UX tuzilma va sotuvchi matnlar',
+            'Silliq skroll animatsiyalari va interaktiv elementlar',
+            'Analitika va Telegram botga ulashga tayyor arxitektura'
+          ]
+        },
+        {
+          id: 'p3',
+          category: 'SMM & Kontent',
+          year: '2026',
+          title: 'Reels & Vizual Kontent Tizimi',
+          subtitle: 'Oylik kontent reja, ssenariy va montaj',
+          visualType: 'content',
+          tag: 'Namuna loyiha · SMM & Kontent',
+          summary: 'Instagram va Telegram kanallari uchun brend ovozini shakllantiradigan dinamik Reels seriyalari hamda minimalistik karusel postlar paketi.',
+          steps: [
+            'Auditoriya ehtiyojiga asoslangan kontent rubrikalari',
+            'Diqqatni ushlab qoluvchi qisqa video ssenariylari',
+            'Doimiy vizual tartib va haftalik faollik tahlili'
+          ]
+        },
+        {
+          id: 'p4',
+          category: 'Target & Reklama',
+          year: '2026',
+          title: 'Performance Reklama Kampaniyasi',
+          subtitle: 'Meta Ads, A/B test va lid generatsiyasi',
+          visualType: 'ads',
+          tag: 'Namuna loyiha · Target & Reklama',
+          summary: 'Byudjet samaradorligini oshirishga qaratilgan bosqichma-bosqich reklama voronkasi, kreativ testlash va aniq raqamli hisobot tizimi.',
+          steps: [
+            'Issiq va sovuq auditoriya uchun alohida kreativlar',
+            'A/B test orqali eng samarali taklifni aniqlash',
+            'Kunlik optimallashtirish va ROI nazorati'
+          ]
+        }
+      ];
+
+      function projectVisualSVG(type) {
+        if (type === 'identity') {
+          return `
+            <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br from-[#1b0d08] via-[#0c0705] to-[#e84a1a]/45 border border-white/10 flex items-center justify-center">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_78%_28%,rgba(255,98,46,0.45),transparent_58%)]"></div>
+              <svg shape-rendering="geometricPrecision" class="relative w-24 h-20 opacity-95 transition-transform duration-500 group-hover:scale-110" viewBox="0 0 100 84" fill="none">
+                <path d="M0 0 H74 L100 22 V42 H73 L52 21 H21 L0 0 Z" fill="#FFFFFF"/>
+                <path d="M0 20 H21 V52 L42 73 V84 H21 L0 64 V20 Z" fill="#FFFFFF"/>
+                <path d="M42 42 H76 L100 63 V84 H63 L42 63 V42 Z" fill="#FF622E"/>
+              </svg>
+              <span class="absolute bottom-3.5 left-4 text-[10px] font-mono tracking-[0.2em] uppercase text-white/70">Brand System</span>
+            </div>`;
+        }
+        if (type === 'web') {
+          return `
+            <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br from-[#0e0806] via-[#180a06] to-[#c9380c]/45 border border-white/10 p-5 flex flex-col justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#ff622e]"></span>
+                <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+              </div>
+              <div class="space-y-2.5 transition-transform duration-500 group-hover:translate-x-1">
+                <div class="text-[36px] sm:text-[42px] font-bold tracking-[-0.05em] leading-none text-white" style="font-family: 'Space Grotesk', sans-serif;">UI / WEB</div>
+                <div class="h-1.5 w-32 rounded-full bg-gradient-to-r from-[#ff622e] to-white/15"></div>
+                <div class="h-1.5 w-20 rounded-full bg-white/20"></div>
+              </div>
+              <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-white/70">Desktop · Tablet · Mobile</span>
+            </div>`;
+        }
+        if (type === 'content') {
+          return `
+            <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-tr from-[#0b0706] via-[#160a06] to-[#ff622e]/40 border border-white/10 p-5 flex items-center justify-center gap-3">
+              <div class="w-16 h-24 rounded-lg border border-white/15 bg-white/[0.04] transition-transform duration-500 group-hover:-translate-y-1.5"></div>
+              <div class="w-20 h-28 rounded-lg border border-[#ff622e]/60 bg-gradient-to-b from-[#e84a1a]/35 to-[#0e0806] flex items-center justify-center shadow-[0_0_24px_rgba(232,74,26,0.3)] transition-transform duration-500 group-hover:scale-105">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="w-16 h-24 rounded-lg border border-white/15 bg-white/[0.04] transition-transform duration-500 group-hover:translate-y-1.5"></div>
+              <span class="absolute bottom-3.5 left-4 text-[10px] font-mono tracking-[0.2em] uppercase text-white/70">Reels · Motion · Grid</span>
+            </div>`;
+        }
+        return `
+          <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br from-[#0e0806] via-[#1c0b06] to-[#e84a1a]/40 border border-white/10 p-5 flex flex-col justify-end gap-3">
+            <div class="flex items-end gap-2.5 h-24 px-2">
+              <div class="flex-1 rounded-t-md bg-white/15 h-[32%] transition-all duration-500 group-hover:h-[42%]"></div>
+              <div class="flex-1 rounded-t-md bg-white/25 h-[48%] transition-all duration-500 group-hover:h-[58%]"></div>
+              <div class="flex-1 rounded-t-md bg-[#e84a1a]/55 h-[62%] transition-all duration-500 group-hover:h-[74%]"></div>
+              <div class="flex-1 rounded-t-md bg-[#ff622e]/85 h-[78%] transition-all duration-500 group-hover:h-[92%]"></div>
+              <div class="flex-1 rounded-t-md bg-white h-[94%] shadow-[0_0_20px_rgba(255,98,46,0.5)]"></div>
+            </div>
+            <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-white/70">Targeting · Analytics · ROI</span>
+          </div>`;
+      }
+
+      let activeProjectFilter = 'Barchasi';
+      const filtersWrap = document.getElementById('project-filters');
+      const projectsGrid = document.getElementById('projects-grid');
+
+      function openGenericModal(item) {
+        modalTag.textContent = item.tag;
+        modalTitle.textContent = item.title;
+        modalSummary.textContent = item.summary;
+        modalSteps.innerHTML = item.steps.map((st, i) => `
+          <div class="flex items-start gap-3 text-[14px] text-white/80">
+            <span class="font-mono text-[11.5px] text-[#ff5c28] mt-0.5">0${i + 1}</span>
+            <span>${st}</span>
+          </div>
+        `).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderProjects() {
+        if (!filtersWrap || !projectsGrid) return;
+        filtersWrap.innerHTML = PROJECT_FILTERS.map((cat) => {
+          const active = cat === activeProjectFilter;
+          return `<button type="button" role="tab" aria-selected="${active}" data-project-filter="${cat}" class="px-3.5 py-1.5 rounded-full text-[12.5px] font-medium border transition-all ${
+            active
+              ? 'bg-[#e84a1a] border-[#ff622e] text-white shadow-[0_0_18px_rgba(232,74,26,0.35)]'
+              : 'bg-transparent border-white/15 text-white/70 hover:border-[#ff622e]/60 hover:text-white'
+          }">${cat}</button>`;
+        }).join('');
+
+        filtersWrap.querySelectorAll('[data-project-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeProjectFilter = btn.dataset.projectFilter;
+            renderProjects();
+          });
+        });
+
+        const visible = activeProjectFilter === 'Barchasi'
+          ? PROJECTS
+          : PROJECTS.filter(p => p.category === activeProjectFilter);
+
+        projectsGrid.innerHTML = visible.map((p) => `
+          <button type="button" data-project-id="${p.id}" class="project-card case-card-warm group text-left rounded-2xl border p-4 sm:p-5 flex flex-col gap-5 transition-all duration-300">
+            ${projectVisualSVG(p.visualType)}
+            <div class="px-1 pb-1 flex items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#ff622e] mb-2">
+                  <span>${p.category}</span>
+                  <span class="text-white/30">·</span>
+                  <span class="text-white/65">${p.year}</span>
+                </div>
+                <h3 class="text-[20px] sm:text-[22px] font-semibold tracking-[-0.02em] text-white mb-1">${p.title}</h3>
+                <p class="text-[13.5px] text-white/70">${p.subtitle}</p>
+              </div>
+              <span class="shrink-0 w-9 h-9 rounded-full border border-white/15 group-hover:border-[#ff622e] group-hover:bg-[#e84a1a] flex items-center justify-center text-white/70 group-hover:text-white transition-all text-[14px]" aria-hidden="true">↗</span>
+            </div>
+          </button>
+        `).join('');
+
+        projectsGrid.querySelectorAll('.project-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const item = PROJECTS.find(p => p.id === card.dataset.projectId);
+            if (item) openGenericModal(item);
+          });
+        });
+      }
+
+      renderProjects();
+
+      // 3. Contact Form Service Chips & Validation
+      const selectedServices = new Set(['Strategiya']);
+      const chipsWrap = document.getElementById('service-chips');
+      function renderChips() {
+        chipsWrap.innerHTML = SERVICES.map((s) => {
+          const active = selectedServices.has(s.title);
+          return `
+            <button type="button" data-service-chip="${s.title}" class="px-3.5 py-1.5 rounded-full text-[12.5px] border transition-all ${
+              active
+                ? 'bg-[#e84a1a] border-[#e84a1a] text-white'
+                : 'bg-transparent border-white/15 text-white/65 hover:border-white/40 hover:text-white'
+            }">${s.title}</button>
+          `;
+        }).join('');
+
+        chipsWrap.querySelectorAll('[data-service-chip]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const name = chip.dataset.serviceChip;
+            if (selectedServices.has(name)) {
+              if (selectedServices.size > 1) selectedServices.delete(name);
+            } else {
+              selectedServices.add(name);
+            }
+            renderChips();
+          });
+        });
+      }
+      renderChips();
+
+      const contactForm = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('user-name').value.trim();
+        const contact = document.getElementById('user-contact').value.trim();
+        if (!name || !contact) {
+          feedback.className = 'text-[13.5px] rounded-xl px-4 py-3 border border-[#e84a1a]/50 bg-[#e84a1a]/10 text-[#ffb199]';
+          feedback.textContent = 'Iltimos, ismingiz va bog‘lanish uchun telefon yoki Telegram manzilingizni kiriting.';
+          return;
+        }
+        const chosen = Array.from(selectedServices).join(', ');
+        feedback.className = 'text-[13.5px] rounded-xl px-4 py-3 border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
+        feedback.textContent = `Rahmat, ${name}! So‘rovingiz (${chosen}) ko‘rib chiqish uchun qabul qilindi. Tez orada ${contact} orqali bog‘lanamiz.`;
+        contactForm.reset();
+        selectedServices.clear();
+        selectedServices.add('Strategiya');
+        renderChips();
+      });
+
+      // 4. Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        setMenuOpen(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      // 5. Sticky Header & Scroll Reveal & Process Rail
+      const header = document.getElementById('site-header');
+      const desktopNav = document.getElementById('desktop-nav');
+      const navPill = document.getElementById('nav-active-pill');
+      const desktopLinks = Array.from(document.querySelectorAll('#desktop-nav .nav-link'));
+      const mobileLinks = Array.from(document.querySelectorAll('#mobile-menu .mobile-nav-link[data-section]'));
+      const trackedSections = ['xizmatlar', 'keyslar', 'jarayon', 'loyihalar', 'aloqa']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+      let activeSectionId = null;
+      let isAnimatingScroll = false;
+      let scrollRafId = null;
+      let lockTimeoutId = null;
+
+      function updateNavPill(sectionId) {
+        activeSectionId = sectionId;
+        desktopLinks.forEach(a => a.classList.toggle('is-active', a.dataset.section === sectionId));
+        mobileLinks.forEach(a => a.classList.toggle('is-active', a.dataset.section === sectionId));
+
+        if (!navPill || !desktopNav) return;
+        const activeLink = desktopLinks.find(a => a.dataset.section === sectionId);
+        if (!activeLink) {
+          navPill.style.opacity = '0';
+          return;
+        }
+        const navRect = desktopNav.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        const x = linkRect.left - navRect.left - 4;
+        navPill.style.width = `${linkRect.width}px`;
+        navPill.style.transform = `translate3d(${x}px, 0, 0)`;
+        navPill.style.opacity = '1';
+      }
+
+      function cancelScrollAnim() {
+        if (scrollRafId !== null) {
+          cancelAnimationFrame(scrollRafId);
+          scrollRafId = null;
+        }
+        if (lockTimeoutId !== null) {
+          clearTimeout(lockTimeoutId);
+          lockTimeoutId = null;
+        }
+      }
+
+      function smoothScrollToSection(targetEl, sectionId) {
+        if (!targetEl) return;
+        cancelScrollAnim();
+        isAnimatingScroll = true;
+        updateNavPill(sectionId || null);
+
+        const startY = window.scrollY;
+        const offset = 28;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const rawTargetY = targetEl.getBoundingClientRect().top + startY - offset;
+        const targetY = Math.max(0, Math.min(maxScroll, sectionId ? rawTargetY : 0));
+        const distance = targetY - startY;
+
+        if (Math.abs(distance) < 4) {
+          isAnimatingScroll = false;
+          return;
+        }
+
+        const duration = Math.min(780, Math.max(400, Math.abs(distance) * 0.4));
+        const startTime = performance.now();
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const nextY = startY + distance * easeInOutCubic(progress);
+          window.scrollTo({ top: nextY, left: 0, behavior: 'instant' });
+          if (progress < 1) {
+            scrollRafId = requestAnimationFrame(step);
+          } else {
+            scrollRafId = null;
+            targetEl.classList.remove('section-arriving');
+            void targetEl.offsetWidth;
+            targetEl.classList.add('section-arriving');
+            lockTimeoutId = setTimeout(() => {
+              isAnimatingScroll = false;
+              lockTimeoutId = null;
+            }, 140);
+          }
+        }
+        scrollRafId = requestAnimationFrame(step);
+      }
+
+      // If user manually scrolls with wheel/touch mid-animation, immediately hand control back
+      ['wheel', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (isAnimatingScroll) {
+            cancelScrollAnim();
+            isAnimatingScroll = false;
+          }
+        }, { passive: true });
+      });
+
+      // Recalculate pill position once webfonts finish loading
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updateNavPill(activeSectionId));
+      }
+
+      function detectActiveSection() {
+        if (isAnimatingScroll) return;
+        const marker = window.scrollY + window.innerHeight * 0.36;
+        let current = null;
+        for (const sec of trackedSections) {
+          if (marker >= sec.offsetTop) current = sec.id;
+        }
+        if (window.scrollY < 160) current = null;
+        if (current !== activeSectionId) updateNavPill(current);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const id = anchor.getAttribute('href').slice(1);
+          const target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          smoothScrollToSection(target, id === 'hero' ? null : id);
+        });
+      });
+
+      window.addEventListener('resize', () => updateNavPill(activeSectionId), { passive: true });
+      const processFill = document.getElementById('process-fill');
+      const processSection = document.getElementById('jarayon');
+
+      function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        detectActiveSection();
+        if (processFill && processSection) {
+          const rect = processSection.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const progress = Math.max(0, Math.min(1, (vh - rect.top) / (rect.height + vh * 0.25)));
+          processFill.style.transform = `scaleX(${progress.toFixed(3)})`;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // 6. Desktop-only Custom Geometric R Cursor (matching ikon.png)
+      const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const cursorEl = document.getElementById('riser-cursor');
+      const glowEl = document.getElementById('riser-cursor-glow');
+      const wordmarkWrap = document.getElementById('hero-wordmark-wrap');
+
+      if (isDesktopPointer && cursorEl && glowEl) {
+        document.documentElement.classList.add('has-custom-cursor');
+        let targetX = -100, targetY = -100;
+        let currentX = -100, currentY = -100;
+        let glowX = -400, glowY = -400;
+        let rafId = null;
+
+        function animateCursor() {
+          currentX += (targetX - currentX) * 0.24;
+          currentY += (targetY - currentY) * 0.24;
+          glowX += (targetX - glowX) * 0.1;
+          glowY += (targetY - glowY) * 0.1;
+
+          cursorEl.style.transform = `translate3d(${currentX - 4}px, ${currentY - 4}px, 0)`;
+          glowEl.style.transform = `translate3d(${glowX - 130}px, ${glowY - 130}px, 0)`;
+          rafId = requestAnimationFrame(animateCursor);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!cursorEl.classList.contains('is-visible')) {
+            cursorEl.classList.add('is-visible');
+            glowEl.classList.add('is-visible');
+          }
+          // Subtle parallax on hero wordmark
+          if (wordmarkWrap && window.scrollY < window.innerHeight) {
+            const dx = (e.clientX / window.innerWidth - 0.5) * 14;
+            const dy = (e.clientY / window.innerHeight - 0.5) * 8;
+            wordmarkWrap.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursorEl.classList.remove('is-visible');
+          glowEl.classList.remove('is-visible');
+        });
+
+
+
+
+
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(animateCursor);
+      }
+    })();
+  </script>
+</body>
+</html>
